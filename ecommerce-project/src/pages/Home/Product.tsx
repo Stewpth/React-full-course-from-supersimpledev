@@ -1,13 +1,22 @@
 import axios from "axios";
 import { useState } from "react";
-import CheckmarkIcon from "../../assets/images/icons/checkmark.png";
-import { formatMoney } from "../../utils/money";
 
-export default function Product({ product, loadCart }) {
+import { formatMoney } from "../../utils/money";
+import CheckmarkIcon from "../../assets/images/icons/checkmark.png";
+
+import type { LoadCartType } from "../../types/functions";
+import type { ProductType } from "../../types/types";
+
+interface ProductProps {
+  product: ProductType;
+  loadCart: LoadCartType;
+}
+
+export default function Product({ product, loadCart }: ProductProps) {
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
 
-  const selectQuantity = (event) => {
+  const selectQuantity = (event: React.ChangeEvent<HTMLSelectElement>) => {
     const quantitySelected = Number(event.target.value);
     setQuantity(quantitySelected);
   };

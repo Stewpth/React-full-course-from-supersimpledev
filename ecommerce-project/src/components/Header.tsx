@@ -2,21 +2,15 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { quantityCounter } from "../utils/count";
 
+import type { CartType } from "../types/types";
+
 import LogoWhite from "../assets/images/logo-white.png";
 import MobileLogoWhite from "../assets/images/mobile-logo-white.png";
 import SearchIcon from "../assets/images/icons/search-icon.png";
 import CartIcon from "../assets/images/icons/cart-icon.png";
 import "./Header.css";
 
-type HeaderProps = {
-  cart: {
-    productId: string;
-    quantity: number;
-    deliveryOptionId: string;
-  }[];
-}
-
-export default function Header({ cart }: HeaderProps) {
+export default function Header({ cart }: CartType) {
   const [searchText, setSearchText] = useState("");
   const navigate = useNavigate();
 

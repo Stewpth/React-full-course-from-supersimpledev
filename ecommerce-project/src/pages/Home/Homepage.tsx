@@ -1,11 +1,20 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router";
+
+import type { CartType } from "../../types/types";
+import type { LoadCartType } from "../../types/functions";
+
 import Header from "../../components/Header";
 import ProductsGrid from "./ProductsGrid";
 import "./Homepage.css";
 
-export default function Homepage({ cart, loadCart }) {
+interface HomepageProps {
+  cart: CartType["cart"];
+  loadCart: LoadCartType;
+}
+
+export default function Homepage({ cart, loadCart }: HomepageProps) {
   const [products, setProducts] = useState([]);
   const [searchParams] = useSearchParams();
   const search = searchParams.get("search");
