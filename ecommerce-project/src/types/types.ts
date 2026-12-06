@@ -65,3 +65,12 @@ export type OrdersProductType = {
   estimatedDeliveryTimeMs: number;
   product: ProductType;
 };
+
+// TRACKING
+
+export type TrackOrderType = {
+  id: string;
+  orderTimeMs: number;
+  totalCostCents: number;
+  products: OrdersProductType[];
+};

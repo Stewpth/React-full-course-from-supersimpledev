@@ -3,11 +3,21 @@ import dayjs from "dayjs";
 import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router";
 import Header from "../components/Header";
+import PageNotFound from "./PageNotFound";
 import "./TrackingPage.css";
+import type {
+  CartType,
+  TrackOrderType,
+  OrdersProductType,
+} from "../types/types";
 
-export default function TrackingPage({ cart }) {
+interface TrackingPageProps {
+  cart: CartType["cart"];
+}
+
+export default function TrackingPage({ cart }: TrackingPageProps) {
   const { orderId, productId } = useParams();
-  const [order, setOrder] = useState(null);
+  const [order, setOrder] = useState<TrackOrderType | null>(null);
 
   // Every orderId change, the useEffect will triggered to make
   // the track package interactive.
@@ -26,9 +36,20 @@ export default function TrackingPage({ cart }) {
     return;
   }
 
-  const trackedProduct = order.products.find((product) => {
-    return product.productId === productId;
-  });
+  const trackedProduct: OrdersProductType | undefined = order.products.find(
+    (product) => {
+      return product.productId === productId;
+    },
+  );
+
+  // I just added this feature to handle the errors.
+
+  // some users just trying to access the track page using URL so i add this
+  // incase of the product didnt match to the URL.
+  if (!trackedProduct) {
+    return <PageNotFound cart={cart} />;
+  }
+
   const totalDeliveryTimeMs =
     trackedProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
   const timePassedMs = dayjs().valueOf() - order.orderTimeMs;
@@ -42,6 +63,7 @@ export default function TrackingPage({ cart }) {
   const isPreparing = deliveryProgress < 33;
   const isShipped = deliveryProgress >= 33 && deliveryProgress < 100;
   const isDelivered = deliveryProgress >= 100;
+
   return (
     <>
       <title>Tracking</title>

@@ -2,8 +2,13 @@ import { Link } from "react-router";
 import Header from "../components/Header";
 import PageNotFoundImg from "../assets/images/page-not-found.avif";
 import "./PageNotFound.css";
+import type { CartType } from "../types/types";
 
-export default function PageNotFound({ cart }) {
+interface PageNotFoundProps {
+  cart: CartType["cart"];
+}
+
+export default function PageNotFound({ cart }: PageNotFoundProps) {
   // In exercise 7i, i need to pass the cart to this component to avoid the
   // error of undefined cart in the Header component.
 
