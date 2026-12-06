@@ -1,9 +1,19 @@
 import axios from "axios";
 import { useState } from "react";
 import { formatMoney } from "../../utils/money";
+import type { LoadCartType } from "../../types/functions";
+import type { CartType } from "../../types/types";
+
+interface CartItemDetailsProps {
+  cartItem: CartType["cart"][number];
+  loadCart: LoadCartType;
+}
 
 // I would not make the test for this components because this is already tested in OrderSummary
-export default function CartItemDetails({ cartItem, loadCart }) {
+export default function CartItemDetails({
+  cartItem,
+  loadCart,
+}: CartItemDetailsProps) {
   const [showUpdateQuantity, setShowUpdateQuantity] = useState(false);
   const [quantity, setQuantity] = useState(cartItem.quantity);
 

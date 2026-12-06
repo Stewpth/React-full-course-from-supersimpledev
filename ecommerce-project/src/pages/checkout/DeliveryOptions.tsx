@@ -1,12 +1,20 @@
 import dayjs from "dayjs";
 import axios from "axios";
 import { formatMoney } from "../../utils/money";
+import type { LoadCartType } from "../../types/functions";
+import type { CartItemType, DeliveryOptionsType } from "../../types/types";
+
+interface DeliveryOptionsProps {
+  deliveryOptions: DeliveryOptionsType["deliveryOptions"];
+  cartItem: CartItemType;
+  loadCart: LoadCartType;
+}
 
 export default function DeliveryOptions({
   deliveryOptions,
   cartItem,
   loadCart,
-}) {
+}: DeliveryOptionsProps) {
   return (
     <div className="delivery-options">
       <div className="delivery-options-title">Choose a delivery option:</div>

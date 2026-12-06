@@ -2,13 +2,22 @@ import axios from "axios";
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { formatMoney } from "../../utils/money";
+import type { PaymentSummaryType, CartType } from "../../types/types";
+import type { LoadCartType } from "../../types/functions";
+
+interface PaymentSummaryProps {
+  paymentSummary: PaymentSummaryType | null;
+  setPaymentSummary: (paymentSummary: PaymentSummaryType | null) => void;
+  loadCart: LoadCartType;
+  cart: CartType["cart"];
+}
 
 export default function PaymentSummary({
   paymentSummary,
   setPaymentSummary,
   loadCart,
   cart,
-}) {
+}: PaymentSummaryProps) {
   const navigate = useNavigate();
 
   const createOrder = async () => {
@@ -19,12 +28,12 @@ export default function PaymentSummary({
 
   useEffect(() => {
     const loadPaymentSummary = async () => {
-      let response = await axios.get("/api/payment-summary");
+      const response = await axios.get("/api/payment-summary");
       setPaymentSummary(response.data);
     };
 
     loadPaymentSummary();
-  }, [cart]);
+  }, [cart, setPaymentSummary]);
 
   return (
     <div className="payment-summary">

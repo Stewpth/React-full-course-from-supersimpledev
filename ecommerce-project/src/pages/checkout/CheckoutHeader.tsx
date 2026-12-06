@@ -5,11 +5,14 @@ import Logo from "../../assets/images/logo.png";
 import MobileLogo from "../../assets/images/mobile-logo.png";
 import CheckoutLockLogo from "../../assets/images/icons/checkout-lock-icon.png";
 
+import type { CartType } from "../../types/types";
+
 import "./CheckoutHeader.css";
 
 // I already change the <a> element into link so i leave the comment instead.
 // This is for Lesson 6 exercise/activity 6c.
-export default function CheckoutHeader({ cart }) {
+
+export default function CheckoutHeader({ cart }: CartType) {
   return (
     <div className="checkout-header" data-testid="checkout-header">
       <div className="header-content">

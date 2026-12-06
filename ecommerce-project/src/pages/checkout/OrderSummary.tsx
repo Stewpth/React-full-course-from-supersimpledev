@@ -2,7 +2,21 @@ import DeliveryOptions from "./DeliveryOptions";
 import CartItemDetails from "./CartItemDetails";
 import DeliveryDate from "./DeliveryDate";
 
-export default function OrderSummary({ deliveryOptions, cart, loadCart }) {
+import type { CartType } from "../../types/types";
+import type { LoadCartType } from "../../types/functions";
+import type { DeliveryOptionsType } from "../../types/types";
+
+interface OrderSummaryProps {
+  deliveryOptions: DeliveryOptionsType["deliveryOptions"];
+  cart: CartType["cart"];
+  loadCart: LoadCartType;
+}
+
+export default function OrderSummary({
+  deliveryOptions,
+  cart,
+  loadCart,
+}: OrderSummaryProps) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&

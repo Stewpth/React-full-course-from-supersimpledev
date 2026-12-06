@@ -1,21 +1,37 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import type {
+  CartType,
+  DeliveryOptionsType,
+  PaymentSummaryType,
+} from "../../types/types";
+import type { LoadCartType } from "../../types/functions";
 import CheckoutHeader from "./CheckoutHeader";
 import OrderSummary from "./OrderSummary";
 import PaymentSummary from "./PaymentSummary";
 import "./CheckoutPage.css";
 
-export default function CheckoutPage({ cart, loadCart }) {
-  const [deliveryOptions, setDeliveryOptions] = useState([]);
-  const [paymentSummary, setPaymentSummary] = useState(null);
+interface CheckoutPageProps {
+  cart: CartType["cart"];
+  loadCart: LoadCartType;
+}
+
+export default function CheckoutPage({ cart, loadCart }: CheckoutPageProps) {
+  const [deliveryOptions, setDeliveryOptions] = useState<
+    DeliveryOptionsType["deliveryOptions"]
+  >([]);
+  const [paymentSummary, setPaymentSummary] =
+    useState<PaymentSummaryType | null>(null);
 
   useEffect(() => {
     const fetchCheckoutData = async () => {
-      let response = await axios.get(
+      // let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
+      const response = await axios.get(
         "/api/delivery-options?expand=estimatedDeliveryTime",
       );
       setDeliveryOptions(response.data);
 
+      // We already fetched it in PaymentSummary component.
       // response = await axios.get("/api/payment-summary");
       // setPaymentSummary(response.data);
     };
