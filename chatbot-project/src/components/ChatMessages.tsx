@@ -8,7 +8,7 @@ type ChatMessagesProps = {
 };
 
 export default function ChatMessages({ chatMessages }: ChatMessagesProps) {
-  const chatMessagesRef = useAutoScroll([chatMessages]);
+  const chatMessagesRef = useAutoScroll(chatMessages);
 
   return (
     <div className="chat-messages-container" ref={chatMessagesRef}>
