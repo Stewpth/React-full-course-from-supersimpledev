@@ -7,12 +7,31 @@ import "./ChatInput.css";
 function BotLoadingMessage() {
   return <img src={LoadingMessage} className="loading-message" />;
 }
+// because we have loading message. the message can be a components so React.JSX.element is the solution.
+// React.JSX.Element is a type that represents a React element.
+type ChatMessages = {
+  message: string | React.JSX.Element;
+  sender: string;
+  id: string;
+}[];
 
-export default function ChatInput({ chatMessages, setChatMessages }) {
+type ChatInputProps = {
+  chatMessages: ChatMessages;
+  setChatMessages: (chatMessages: ChatMessages) => void;
+};
+
+export default function ChatInput({
+  chatMessages,
+  setChatMessages,
+}: ChatInputProps) {
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  function saveInputText(event) {
+  function saveInputText(event: {
+    target: {
+      value: string;
+    };
+  }) {
     setInputText(event.target.value);
   }
 
@@ -49,7 +68,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
     setIsLoading(false);
   }
 
-  function handleSendButton(event) {
+  function handleSendButton(event: { key: string }) {
     if (event.key === "Enter") {
       sendMessage();
     } else if (event.key === "Escape") {
@@ -62,7 +81,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
       {isLoading ? (
         <input
           placeholder="Bot is thinking."
-          size="30"
+          size={30}
           value={inputText}
           disabled={true}
           className="chat-input"
@@ -70,7 +89,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
       ) : (
         <input
           placeholder="Send a message to a Chatbot"
-          size="30"
+          size={30}
           value={inputText}
           onChange={saveInputText}
           onKeyDown={handleSendButton}
