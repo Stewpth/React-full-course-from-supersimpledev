@@ -21,6 +21,7 @@ function App() {
     return savedMessages ? JSON.parse(savedMessages) : [];
   });
 
+  // exercise 11a - 11c
   const title =
     chatMessages.length === 0
       ? `Chatbot Project`
@@ -46,6 +47,7 @@ function App() {
 
   return (
     <>
+      {/* exercise 11a - 11c */}
       <link rel="icon" type="image/svg+xml" href={WebIcon} />
       <title>{title}</title>
 
