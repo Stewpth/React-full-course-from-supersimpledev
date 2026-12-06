@@ -1,13 +1,4 @@
-export type CartType = {
-  cart: {
-    productId: string;
-    quantity: number;
-    deliveryOptionId: string;
-    product: ProductType;
-  }[];
-};
-
-export type CartItemType = CartType["cart"][number];
+// PRODUCTS
 
 export type ProductType = {
   keywords: string[];
@@ -22,6 +13,21 @@ export type ProductType = {
   createdAt: string;
   updatedAt: string;
 };
+
+// CART
+
+export type CartType = {
+  cart: {
+    productId: string;
+    quantity: number;
+    deliveryOptionId: string;
+    product: ProductType;
+  }[];
+};
+
+export type CartItemType = CartType["cart"][number];
+
+// CHECKOUT
 
 export type DeliveryOptionsType = {
   deliveryOptions: {
@@ -40,4 +46,22 @@ export type PaymentSummaryType = {
   totalCostBeforeTaxCents: number;
   taxCents: number;
   totalCostCents: number;
+};
+
+// ORDERS
+
+export type OrdersType = {
+  orders: {
+    id: string;
+    orderTimeMs: number;
+    totalCostCents: number;
+    products: OrdersProductType[];
+  }[];
+};
+
+export type OrdersProductType = {
+  productId: string;
+  quantity: number;
+  estimatedDeliveryTimeMs: number;
+  product: ProductType;
 };

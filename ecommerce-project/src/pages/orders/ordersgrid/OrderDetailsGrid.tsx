@@ -3,8 +3,18 @@ import dayjs from "dayjs";
 import { Fragment } from "react";
 import { Link } from "react-router";
 import BuyAgainIcon from "../../../assets/images/icons/buy-again.png";
+import type { LoadCartType } from "../../../types/functions";
+import type { OrdersType } from "../../../types/types";
 
-export default function OrderDetailsGrid({ order, loadCart }) {
+interface OrderDetailsGridProps {
+  order: OrdersType["orders"][number];
+  loadCart: LoadCartType;
+}
+
+export default function OrderDetailsGrid({
+  order,
+  loadCart,
+}: OrderDetailsGridProps) {
   return (
     <div className="order-details-grid">
       {order.products.map((product) => {
@@ -34,9 +44,7 @@ export default function OrderDetailsGrid({ order, loadCart }) {
                 data-testid="order-product-delivery-date"
               >
                 Arriving on:{" "}
-                {dayjs(product.product.estimatedDeliveryTimeMs).format(
-                  "MMMM D",
-                )}
+                {dayjs(product.estimatedDeliveryTimeMs).format("MMMM D")}
               </div>
               <div
                 className="product-quantity"

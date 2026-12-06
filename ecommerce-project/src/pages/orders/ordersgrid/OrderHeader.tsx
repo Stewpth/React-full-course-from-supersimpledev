@@ -1,7 +1,12 @@
 import dayjs from "dayjs";
 import { formatMoney } from "../../../utils/money";
+import type { OrdersType } from "../../../types/types";
 
-export default function OrderHeader({ order }) {
+interface OrderHeaderProps {
+  order: OrdersType["orders"][number];
+}
+
+export default function OrderHeader({ order }: OrderHeaderProps) {
   return (
     <>
       <div className="order-header" data-testid="order-header">

@@ -1,13 +1,21 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
 
+import type { CartType, OrdersType } from "../../types/types";
+import type { LoadCartType } from "../../types/functions";
+
 import Header from "../../components/Header";
 import OrdersGrid from "./OrdersGrid";
 
 import "./OrdersPage.css";
 
-export default function Orders({ cart, loadCart }) {
-  const [orders, setOrders] = useState([]);
+interface OrdersProps {
+  cart: CartType["cart"];
+  loadCart: LoadCartType;
+}
+
+export default function Orders({ cart, loadCart }: OrdersProps) {
+  const [orders, setOrders] = useState<OrdersType["orders"][number][]>([]);
 
   useEffect(() => {
     const fetchOrders = async () => {
