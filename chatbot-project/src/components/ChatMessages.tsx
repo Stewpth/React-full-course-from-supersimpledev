@@ -1,10 +1,12 @@
 import ChatMessage from "./ChatMessage";
 import useAutoScroll from "../hooks/useAutoScroll";
 
+import type { ChatMessageType } from "../types";
+
 import "./ChatMessages.css";
 
 type ChatMessagesProps = {
-  chatMessages: { message: string; sender: string; id: string }[];
+  chatMessages: ChatMessageType[];
 };
 
 export default function ChatMessages({ chatMessages }: ChatMessagesProps) {
@@ -17,6 +19,7 @@ export default function ChatMessages({ chatMessages }: ChatMessagesProps) {
           <ChatMessage
             message={chatMessage.message}
             sender={chatMessage.sender}
+            id={chatMessage.id}
             key={chatMessage.id}
           />
         );

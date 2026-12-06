@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Chatbot } from "supersimpledev";
 
+import type { ChatMessageType } from "./types";
+
 import ChatInput from "./components/ChatInput";
 import ChatMessages from "./components/ChatMessages";
 import EmptyMessageGreet from "./components/EmptyMessageGreet";
@@ -8,14 +10,8 @@ import WebIcon from "./assets/robot.png";
 
 import "./App.css";
 
-type ChatMessage = {
-  sender: "user" | "bot";
-  message: string;
-  id: string;
-};
-
 function App() {
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() => {
+  const [chatMessages, setChatMessages] = useState<ChatMessageType[]>(() => {
     const savedMessages = localStorage.getItem("messages");
 
     return savedMessages ? JSON.parse(savedMessages) : [];

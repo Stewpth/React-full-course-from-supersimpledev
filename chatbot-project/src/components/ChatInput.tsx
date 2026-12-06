@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Chatbot } from "supersimpledev";
 import LoadingMessage from "../assets/loading-spinner.gif";
+import type { ChatMessageType } from "../types";
 
 import "./ChatInput.css";
 
@@ -9,15 +10,10 @@ function BotLoadingMessage() {
 }
 // because we have loading message. the message can be a components so React.JSX.element is the solution.
 // React.JSX.Element is a type that represents a React element.
-type ChatMessages = {
-  message: string | React.JSX.Element;
-  sender: string;
-  id: string;
-}[];
 
 type ChatInputProps = {
-  chatMessages: ChatMessages;
-  setChatMessages: (chatMessages: ChatMessages) => void;
+  chatMessages: ChatMessageType[];
+  setChatMessages: (chatMessages: ChatMessageType[]) => void;
 };
 
 export default function ChatInput({
@@ -36,11 +32,20 @@ export default function ChatInput({
   }
 
   async function sendMessage() {
-    const newChatMessages = [
+    const newChatMessages: ChatMessageType[] = [
       ...chatMessages,
-      { message: inputText, sender: "user", id: crypto.randomUUID() },
-      { message: <BotLoadingMessage />, sender: "robot", id: "loadingId" },
+      {
+        message: inputText,
+        sender: "user",
+        id: crypto.randomUUID(),
+      },
+      {
+        message: <BotLoadingMessage />,
+        sender: "bot",
+        id: "loadingId",
+      },
     ];
+
     setChatMessages(newChatMessages);
     // Instead using if-statement. we set it to true first because this function is Async.
     setIsLoading(true);
@@ -55,7 +60,7 @@ export default function ChatInput({
     // and rerender again by setting the state again (setChatMessages)
     newChatMessages[newChatMessages.length - 1] = {
       message: response,
-      sender: "robot",
+      sender: "bot",
       id: crypto.randomUUID(),
     };
 
